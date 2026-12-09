@@ -416,6 +416,13 @@ Each concept links free tutorials from 2–3 websites. Most come from [javascrip
   - [MDN – Using the Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API)
   - [w3schools – API Web Storage](https://www.w3schools.com/js/js_api_web_storage.asp)
 
+### 9.5 WebSockets `[JS+TS]`
+- **Learn:** why a WebSocket exists: the connection stays open, so the server can send data at any time (with `fetch`, the server only answers requests); `new WebSocket(url)` with `ws://` and `wss://`; the `open`, `message`, `error` and `close` events; `send()` and `close()`; `readyState`; messages arrive as text, so parse the JSON, treat it as `unknown` and check it (see 9.3); typing the messages as a discriminated union (see 4.3); the connection can drop, so close it when it's no longer needed and reconnect after a delay.
+- **Sources:**
+  - [javascript.info – WebSocket](https://javascript.info/websocket)
+  - [MDN – Writing WebSocket client applications](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications)
+  - [MDN – WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
+
 ---
 
 ## Part 10: Modules and project tooling
