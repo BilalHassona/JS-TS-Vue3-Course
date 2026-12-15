@@ -58,7 +58,7 @@ These are minimums. Code from the example project or from a library (e.g., a Vue
 - **A5 At least 2 services** in `src/services/`: plain TypeScript modules, at least one for the main backend and one for the external API. The WebSocket connection also lives in a service. Only services talk to servers: components, composables and stores call service functions instead of `fetch` or axios. The services:
   - read server addresses from environment variables (e.g., `import.meta.env.VITE_API_URL` and `VITE_WS_URL`), all listed in an `.env.example` file
   - check data from the external API at runtime with a type guard before turning it into your own model
-  - let other code send WebSocket messages and subscribe to them
+  - let other code send WebSocket messages and subscribe to them, and check each incoming message with a type guard before passing it on
 - **A6 At least 2 Pinia stores** in `src/stores/`, written as setup stores (`defineStore('trips', () => { … })`) with state (`ref`), getters (`computed`) and actions (functions). Stores hold the state that several components share; state that only one component needs stays in that component. At least one store is updated by WebSocket messages.
 - **A7 At least 2 model files** in `src/models/` with the types of your data. Everything that comes from outside the app (API responses, WebSocket messages, localStorage) has a type, and nothing is `any`, except where Q2 allows it. In particular:
   - always split models into a frontend type and a DTO (backend) type (suffix the type with `Dto`), and convert between the two in a service (e.g., a date string to a day.js object)
